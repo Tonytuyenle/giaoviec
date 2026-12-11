@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CorpPulse Enterprise — Quản trị Giao việc SMART, KPI &amp; OKR</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">CP</div>
+        <div class="brand-text">
+          <span class="brand-name">CorpPulse</span>
+          <span class="brand-sub">Enterprise Governance</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan điều hành</span>
+        </button>
+        <button class="nav-item" data-view="okr">
+          <span class="nav-icon">🎯</span>
+          <span>Mục tiêu OKR</span>
+        </button>
+        <button class="nav-item" data-view="kpi">
+          <span class="nav-icon">📈</span>
+          <span>Bảng chỉ số KPI</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span class="nav-icon">✅</span>
+          <span>Giao việc SMART</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">📑</span>
+          <span>Báo cáo &amp; Xuất dữ liệu</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-card">
+          <div class="org-label">Đơn vị vận hành</div>
+          <div class="org-name">Tập đoàn Công nghệ Việt</div>
+          <div class="org-meta" id="sidebarPeriodLabel">Kỳ đánh giá: Q4 2026</div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" id="resetDemoBtn" title="Khôi phục dữ liệu mẫu tập đoàn">
+          ↺ Khôi phục dữ liệu mẫu
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Tổng quan điều hành</h1>
+            <p class="page-subtitle" id="pageSubtitle">Theo dõi sức khỏe doanh nghiệp theo OKR, KPI và tiến độ giao việc SMART</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="filter-group">
+            <label for="quarterFilter" class="sr-only">Chọn quý</label>
+            <select id="quarterFilter" class="select-control">
+              <option value="ALL">Tất cả các kỳ</option>
+              <option value="Q1 2026">Q1 2026</option>
+              <option value="Q2 2026">Q2 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="Q4 2026" selected>Q4 2026</option>
+            </select>
+
+            <label for="deptFilter" class="sr-only">Chọn phòng ban</label>
+            <select id="deptFilter" class="select-control">
+              <option value="ALL">Tất cả phòng ban</option>
+              <option value="Kinh doanh">Kinh doanh</option>
+              <option value="Công nghệ">Công nghệ</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Tài chính">Tài chính</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" id="quickAddBtn">+ Giao việc SMART</button>
+        </div>
+      </header>
+
+      <!-- View Container -->
+      <main class="content-area" id="contentArea">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="kpi-grid" id="dashboardSummaryCards"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Hiệu suất OKR theo Phòng ban</h2>
+                  <p class="card-subtitle">Thang điểm chuẩn Google/Intel (0.00 – 1.00)</p>
+                </div>
+                <span class="badge badge-info">Mục tiêu ≥ 0.70</span>
+              </div>
+              <div class="card-body" id="deptOkrChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Phân bổ Trạng thái Công việc SMART</h2>
+                  <p class="card-subtitle">Tỷ lệ hoàn thành và tuân thủ SLA thời hạn</p>
+                </div>
+                <span class="badge badge-neutral" id="totalTasksBadge">0 việc</span>
+              </div>
+              <div class="card-body" id="taskStatusChart"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Cảnh báo Rủi ro &amp; Chậm tiến độ</h2>
+                  <p class="card-subtitle">Các KPI, KR và công việc cần ban điều hành hỗ trợ ngay</p>
+                </div>
+              </div>
+              <div class="card-body" id="riskAlertsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Bảng xếp hạng Hiệu suất Nhân sự</h2>
+                  <p class="card-subtitle">Tổng hợp điểm hoàn thành SMART &amp; đóng góp KPI/OKR</p>
+                </div>
+              </div>
+              <div class="card-body" id="topPerformersList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: OKR -->
+        <section class="view-section" id="view-okr">
+          <div class="section-toolbar">
+            <div class="toolbar-stats" id="okrSummaryStrip"></div>
+            <div class="toolbar-actions">
+              <button class="btn btn-primary" id="addOkrBtn">+ Tạo Objective mới</button>
+            </div>
+          </div>
+          <div id="okrContainer" class="okr-list"></div>
+        </section>
+
+        <!-- VIEW 3: KPI -->
+        <section class="view-section" id="view-kpi">
+          <div class="section-toolbar">
+            <div class="toolbar-stats" id="kpiSummaryStrip"></div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline" id="exportKpiCsvBtn">⬇ Xuất CSV KPI</button>
+              <button class="btn btn-primary" id="addKpiBtn">+ Thêm chỉ số KPI</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table" id="kpiTable">
+                <thead>
+                  <tr>
+                    <th>Mã KPI</th>
+                    <th>Tên chỉ số &amp; Phòng ban</th>
+                    <th>Phụ trách</th>
+                    <th>Trọng số</th>
+                    <th>Mục tiêu</th>
+                    <th>Thực đạt</th>
+                    <th>Tỷ lệ đạt</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="kpiTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SMART TASKS -->
+        <section class="view-section" id="view-tasks">
+          <div class="section-toolbar">
+            <div class="toolbar-filters">
+              <input type="search" id="taskSearchInput" class="input-control" placeholder="Tìm theo tên việc, người nhận, mã..." />
+              <select id="taskStatusFilter" class="select-control">
+                <option value="ALL">Tất cả trạng thái</option>
+                <option value="Chờ xử lý">Chờ xử lý</option>
+                <option value="Đang thực hiện">Đang thực hiện</option>
+                <option value="Chờ duyệt">Chờ duyệt</option>
+                <option value="Hoàn thành">Hoàn thành</option>
+                <option value="Quá hạn">Quá hạn</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="Chế độ hiển thị công việc">
+                <button class="toggle-btn active" data-task-mode="list">Danh sách</button>
+                <button class="toggle-btn" data-task-mode="kanban">Kanban</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline" id="exportTasksCsvBtn">⬇ Xuất CSV</button>
+              <button class="btn btn-primary" id="addTaskBtn">+ Giao việc SMART</button>
+            </div>
+          </div>
+
+          <div id="tasksListContainer"></div>
+          <div id="tasksKanbanContainer" class="kanban-board hidden"></div>
+        </section>
+
+        <!-- VIEW 5: REPORTS -->
+        <section class="view-section" id="view-reports">
+          <div class="section-toolbar">
+            <div class="toolbar-stats">
+              <span class="pill-info">Chuẩn báo cáo quản trị tập đoàn (Executive Brief)</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline" id="exportJsonBtn">⬇ Sao lưu JSON</button>
+              <label class="btn btn-outline file-label">
+                ⬆ Khôi phục JSON
+                <input type="file" id="importJsonInput" accept=".json" hidden />
+              </label>
+              <button class="btn btn-outline" id="printReportBtn">🖨 In / Xuất PDF</button>
+              <button class="btn btn-primary" id="submitReportBtn">+ Nộp báo cáo công việc</button>
+            </div>
+          </div>
+
+          <div class="report-layout">
+            <div class="card executive-report-card" id="executiveReportPreview"></div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Lịch sử Báo cáo Tiến độ (Check-in)</h2>
+                  <p class="card-subtitle">Tổng hợp báo cáo định kỳ từ các trưởng bộ phận &amp; nhân sự</p>
+                </div>
+              </div>
+              <div class="card-body" id="reportHistoryList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Giao việc / Sửa việc SMART -->
+  <div class="modal-backdrop hidden" id="taskModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="taskModalTitle">Giao việc mới theo chuẩn SMART</h2>
+          <p class="modal-subtitle">Đảm bảo đầy đủ 5 tiêu chí: Specific, Measurable, Achievable, Relevant, Time-bound</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="taskModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="taskForm" class="modal-body">
+        <input type="hidden" id="taskId" />
+        <div class="smart-meter-bar">
+          <span>Điểm chuẩn hóa SMART: <strong id="smartScorePreview">0%</strong></span>
+          <div class="progress-track"><div class="progress-fill" id="smartScoreBar" style="width: 0%"></div></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="taskTitle">Tên công việc *</label>
+            <input type="text" id="taskTitle" class="input-control" required placeholder="VD: Triển khai chiến dịch tối ưu tỷ lệ chuyển đổi khách hàng B2B" />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDept">Phòng ban *</label>
+            <select id="taskDept" class="select-control" required>
+              <option value="Kinh doanh">Kinh doanh</option>
+              <option value="Công nghệ">Công nghệ</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Tài chính">Tài chính</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskAssignee">Người thực hiện *</label>
+            <input type="text" id="taskAssignee" class="input-control" required placeholder="VD: Nguyễn Minh Tuấn" />
+          </div>
+
+          <div class="form-group">
+            <label for="taskPriority">Mức độ ưu tiên</label>
+            <select id="taskPriority" class="select-control">
+              <option value="Khẩn cấp">Khẩn cấp (P0)</option>
+              <option value="Cao">Cao (P1)</option>
+              <option value="Trung bình" selected>Trung bình (P2)</option>
+              <option value="Thấp">Thấp (P3)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskStatus">Trạng thái</label>
+            <select id="taskStatus" class="select-control">
+              <option value="Chờ xử lý">Chờ xử lý</option>
+              <option value="Đang thực hiện">Đang thực hiện</option>
+              <option value="Chờ duyệt">Chờ duyệt</option>
+              <option value="Hoàn thành">Hoàn thành</option>
+              <option value="Quá hạn">Quá hạn</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskProgress">Tiến độ hoàn thành (<span id="taskProgressVal">0</span>%)</label>
+            <input type="range" id="taskProgress" min="0" max="100" step="5" value="0" />
+          </div>
+
+          <div class="form-group">
+            <label for="taskQuarter">Kỳ đánh giá</label>
+            <select id="taskQuarter" class="select-control">
+              <option value="Q1 2026">Q1 2026</option>
+              <option value="Q2 2026">Q2 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="Q4 2026" selected>Q4 2026</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="smart-box">
+          <h3 class="smart-box-title">Khung định nghĩa chuẩn SMART</h3>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="smartS"><span class="smart-tag">S</span> Specific — Cụ thể (Đầu ra &amp; phạm vi công việc)</label>
+              <textarea id="smartS" class="input-control" rows="2" placeholder="Mô tả rõ việc cần làm, sản phẩm bàn giao cụ thể..."></textarea>
+            </div>
+            <div class="form-group span-2">
+              <label for="smartM"><span class="smart-tag">M</span> Measurable — Đo lường được (Chỉ số nghiệm thu)</label>
+              <input type="text" id="smartM" class="input-control" placeholder="VD: Đạt 150 khách hàng tiềm năng hợp lệ, tỷ lệ phản hồi >= 25%" />
+            </div>
+            <div class="form-group">
+              <label for="smartA"><span class="smart-tag">A</span> Achievable — Tính khả thi (Nguồn lực &amp; ngân sách)</label>
+              <input type="text" id="smartA" class="input-control" placeholder="VD: Đã cấp ngân sách 50 triệu &amp; 2 nhân sự hỗ trợ" />
+            </div>
+            <div class="form-group">
+              <label for="smartR"><span class="smart-tag">R</span> Relevant — Liên kết OKR / KPI mục tiêu</label>
+              <select id="smartR" class="select-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="taskStartDate"><span class="smart-tag">T</span> Ngày bắt đầu</label>
+              <input type="date" id="taskStartDate" class="input-control" required />
+            </div>
+            <div class="form-group">
+              <label for="taskDeadline"><span class="smart-tag">T</span> Hạn chót (Deadline) *</label>
+              <input type="date" id="taskDeadline" class="input-control" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="taskModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu công việc SMART</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Tạo Objective OKR -->
+  <div class="modal-backdrop hidden" id="okrModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="okrModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="okrModalTitle">Thiết lập Objective &amp; Key Results</h2>
+          <p class="modal-subtitle">Gắn kết mục tiêu cấp tập đoàn hoặc phòng ban với kết quả then chốt đo lường được</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="okrModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="okrForm" class="modal-body">
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="okrTitle">Mục tiêu (Objective) *</label>
+            <input type="text" id="okrTitle" class="input-control" required placeholder="VD: Tăng trưởng doanh thu B2B bền vững tại thị trường phía Nam" />
+          </div>
+          <div class="form-group">
+            <label for="okrLevel">Cấp độ</label>
+            <select id="okrLevel" class="select-control">
+              <option value="Tập đoàn">Cấp Tập đoàn</option>
+              <option value="Phòng ban" selected>Cấp Phòng ban</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="okrDept">Phòng ban</label>
+            <select id="okrDept" class="select-control">
+              <option value="Ban điều hành">Ban điều hành</option>
+              <option value="Kinh doanh">Kinh doanh</option>
+              <option value="Công nghệ">Công nghệ</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Tài chính">Tài chính</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="okrOwner">Người chịu trách nhiệm *</label>
+            <input type="text" id="okrOwner" class="input-control" required placeholder="VD: Trần Thị Lan Anh" />
+          </div>
+          <div class="form-group">
+            <label for="okrQuarter">Kỳ OKR</label>
+            <select id="okrQuarter" class="select-control">
+              <option value="Q1 2026">Q1 2026</option>
+              <option value="Q2 2026">Q2 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="Q4 2026" selected>Q4 2026</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kr-builder">
+          <div class="kr-builder-head">
+            <h3>Kết quả then chốt đầu tiên (Key Result 1)</h3>
+          </div>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="krTitle">Tên Key Result *</label>
+              <input type="text" id="krTitle" class="input-control" required placeholder="VD: Đạt doanh thu hợp đồng mới 25 tỷ VNĐ" />
+            </div>
+            <div class="form-group">
+              <label for="krTarget">Giá trị mục tiêu *</label>
+              <input type="number" id="krTarget" class="input-control" required step="any" placeholder="25" />
+            </div>
+            <div class="form-group">
+              <label for="krUnit">Đơn vị tính *</label>
+              <input type="text" id="krUnit" class="input-control" required placeholder="tỷ VNĐ, %, khách hàng..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="okrModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu OKR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Check-in Key Result -->
+  <div class="modal-backdrop hidden" id="krCheckinModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="krCheckinTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="krCheckinTitle">Cập nhật Check-in Key Result</h2>
+          <p class="modal-subtitle" id="krCheckinName"></p>
+        </div>
+        <button class="icon-btn close-modal" data-close="krCheckinModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="krCheckinForm" class="modal-body">
+        <input type="hidden" id="checkinOkrId" />
+        <input type="hidden" id="checkinKrId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="checkinCurrent">Giá trị thực đạt hiện tại</label>
+            <input type="number" id="checkinCurrent" class="input-control" required step="any" />
+          </div>
+          <div class="form-group">
+            <label for="checkinConfidence">Mức độ tự tin (Confidence)</label>
+            <select id="checkinConfidence" class="select-control">
+              <option value="Đúng tiến độ">Đúng tiến độ (On Track)</option>
+              <option value="Có rủi ro">Có rủi ro (At Risk)</option>
+              <option value="Chậm tiến độ">Chậm tiến độ (Behind)</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="checkinNote">Ghi chú tiến độ / Đề xuất tháo gỡ</label>
+            <textarea id="checkinNote" class="input-control" rows="3" placeholder="Nêu rõ kết quả vừa đạt được và trở ngại nếu có..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="krCheckinModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Cập nhật Check-in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Thêm / Cập nhật KPI -->
+  <div class="modal-backdrop hidden" id="kpiModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="kpiModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="kpiModalTitle">Chỉ số KPI Doanh nghiệp</h2>
+          <p class="modal-subtitle">Quản lý chỉ số hiệu suất cốt lõi theo trọng số</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="kpiModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="kpiForm" class="modal-body">
+        <input type="hidden" id="kpiEditId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="kpiCode">Mã KPI *</label>
+            <input type="text" id="kpiCode" class="input-control" required placeholder="VD: KPI-KD-05" />
+          </div>
+          <div class="form-group">
+            <label for="kpiDept">Phòng ban *</label>
+            <select id="kpiDept" class="select-control">
+              <option value="Kinh doanh">Kinh doanh</option>
+              <option value="Công nghệ">Công nghệ</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Tài chính">Tài chính</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="kpiName">Tên chỉ số KPI *</label>
+            <input type="text" id="kpiName" class="input-control" required placeholder="VD: Tỷ lệ giữ chân khách hàng doanh nghiệp (NRR)" />
+          </div>
+          <div class="form-group">
+            <label for="kpiOwner">Người phụ trách *</label>
+            <input type="text" id="kpiOwner" class="input-control" required />
+          </div>
+          <div class="form-group">
+            <label for="kpiWeight">Trọng số (%) *</label>
+            <input type="number" id="kpiWeight" class="input-control" required min="1" max="100" value="20" />
+          </div>
+          <div class="form-group">
+            <label for="kpiTarget">Mục tiêu *</label>
+            <input type="number" id="kpiTarget" class="input-control" required step="any" />
+          </div>
+          <div class="form-group">
+            <label for="kpiActual">Thực đạt *</label>
+            <input type="number" id="kpiActual" class="input-control" required step="any" />
+          </div>
+          <div class="form-group">
+            <label for="kpiUnit">Đơn vị *</label>
+            <input type="text" id="kpiUnit" class="input-control" required placeholder="%, tỷ VNĐ, giờ..." />
+          </div>
+          <div class="form-group">
+            <label for="kpiQuarter">Kỳ đánh giá</label>
+            <select id="kpiQuarter" class="select-control">
+              <option value="Q1 2026">Q1 2026</option>
+              <option value="Q2 2026">Q2 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="Q4 2026" selected>Q4 2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="kpiModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu chỉ số KPI</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Nộp báo cáo công việc -->
+  <div class="modal-backdrop hidden" id="reportModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="reportModalTitle">Nộp Báo cáo Công việc Định kỳ</h2>
+          <p class="modal-subtitle">Chuẩn báo cáo tập đoàn: Kết quả — Vướng mắc — Đề xuất — Kế hoạch tiếp theo</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="reportModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="reportForm" class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="repAuthor">Người báo cáo *</label>
+            <input type="text" id="repAuthor" class="input-control" required placeholder="VD: Lê Hoàng Nam" />
+          </div>
+          <div class="form-group">
+            <label for="repDept">Phòng ban</label>
+            <select id="repDept" class="select-control">
+              <option value="Kinh doanh">Kinh doanh</option>
+              <option value="Công nghệ">Công nghệ</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Tài chính">Tài chính</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="repPeriodType">Loại báo cáo</label>
+            <select id="repPeriodType" class="select-control">
+              <option value="Báo cáo Tuần">Báo cáo Tuần</option>
+              <option value="Báo cáo Tháng">Báo cáo Tháng</option>
+              <option value="Báo cáo Quý">Báo cáo Quý</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="repHealth">Đánh giá trạng thái</label>
+            <select id="repHealth" class="select-control">
+              <option value="Xanh - Đúng tiến độ">Xanh - Đúng tiến độ</option>
+              <option value="Vàng - Cần lưu ý">Vàng - Cần lưu ý</option>
+              <option value="Đỏ - Cần hỗ trợ gấp">Đỏ - Cần hỗ trợ gấp</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="repHighlights">1. Kết quả đạt được (Gắn KPI / OKR) *</label>
+            <textarea id="repHighlights" class="input-control" rows="2" required placeholder="Liệt kê các đầu việc SMART đã hoàn thành và số liệu cụ thể..."></textarea>
+          </div>
+          <div class="form-group span-2">
+            <label for="repBlockers">2. Rủi ro &amp; Vướng mắc</label>
+            <textarea id="repBlockers" class="input-control" rows="2" placeholder="Các trở ngại về nguồn lực, quy trình hoặc phụ thuộc liên phòng ban..."></textarea>
+          </div>
+          <div class="form-group span-2">
+            <label for="repNextPlan">3. Kế hoạch kỳ tiếp theo *</label>
+            <textarea id="repNextPlan" class="input-control" rows="2" required placeholder="Mục tiêu trọng tâm và thời hạn cam kết cho kỳ tới..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="reportModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Gửi báo cáo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
