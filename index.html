@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CorpPulse Enterprise — Quản trị Giao việc SMART, KPI &amp; OKR</title>
+  <title>Vũ Gia - Lock&amp;king — Quản trị Giao việc SMART, KPI &amp; OKR</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,8 +13,8 @@
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">CP</div>
         <div class="brand-text">
-          <span class="brand-name">CorpPulse</span>
-          <span class="brand-sub">Enterprise Governance</span>
+          <span class="brand-name">Vũ Gia - Lock&amp;king</span>
+          <span class="brand-sub">Phòng Marketing</span>
         </div>
       </div>
 
@@ -44,11 +44,14 @@
       <div class="sidebar-footer">
         <div class="org-card">
           <div class="org-label">Đơn vị vận hành</div>
-          <div class="org-name">Tập đoàn Công nghệ Việt</div>
+          <div class="org-name">Công ty Vũ Gia - Lock&amp;king</div>
           <div class="org-meta" id="sidebarPeriodLabel">Kỳ đánh giá: Q4 2026</div>
         </div>
-        <button class="btn btn-ghost btn-sm btn-block" id="resetDemoBtn" title="Khôi phục dữ liệu mẫu tập đoàn">
-          ↺ Khôi phục dữ liệu mẫu
+        <button class="btn btn-ghost btn-sm btn-block" id="resetDemoBtn" title="Khôi phục khung dữ liệu mẫu Phòng Marketing">
+          ↺ Khôi phục khung Marketing
+        </button>
+        <button class="btn btn-ghost btn-sm btn-block" id="clearAllDataBtn" title="Xóa trắng toàn bộ OKR, KPI, Công việc, Báo cáo">
+          🗑 Xóa trắng dữ liệu
         </button>
       </div>
     </aside>
@@ -76,14 +79,14 @@
               <option value="Q4 2026" selected>Q4 2026</option>
             </select>
 
-            <label for="deptFilter" class="sr-only">Chọn phòng ban</label>
+            <label for="deptFilter" class="sr-only">Chọn bộ phận</label>
             <select id="deptFilter" class="select-control">
-              <option value="ALL">Tất cả phòng ban</option>
-              <option value="Kinh doanh">Kinh doanh</option>
-              <option value="Công nghệ">Công nghệ</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Nhân sự">Nhân sự</option>
-              <option value="Tài chính">Tài chính</option>
+              <option value="ALL">Tất cả bộ phận (Marketing)</option>
+              <option value="Thiết kế & Hình ảnh">Thiết kế &amp; Hình ảnh</option>
+              <option value="Sản xuất Video">Sản xuất Video</option>
+              <option value="Content & Kịch bản">Content &amp; Kịch bản</option>
+              <option value="Kênh TMĐT & Website">Kênh TMĐT &amp; Website</option>
+              <option value="Phòng Marketing">Phòng Marketing (Chung)</option>
             </select>
           </div>
 
@@ -273,19 +276,19 @@
           </div>
 
           <div class="form-group">
-            <label for="taskDept">Phòng ban *</label>
+            <label for="taskDept">Bộ phận chuyên môn *</label>
             <select id="taskDept" class="select-control" required>
-              <option value="Kinh doanh">Kinh doanh</option>
-              <option value="Công nghệ">Công nghệ</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Nhân sự">Nhân sự</option>
-              <option value="Tài chính">Tài chính</option>
+              <option value="Thiết kế & Hình ảnh">Thiết kế &amp; Hình ảnh</option>
+              <option value="Sản xuất Video">Sản xuất Video</option>
+              <option value="Content & Kịch bản">Content &amp; Kịch bản</option>
+              <option value="Kênh TMĐT & Website">Kênh TMĐT &amp; Website</option>
+              <option value="Phòng Marketing">Phòng Marketing (Chung)</option>
             </select>
           </div>
 
           <div class="form-group">
             <label for="taskAssignee">Người thực hiện *</label>
-            <input type="text" id="taskAssignee" class="input-control" required placeholder="VD: Nguyễn Minh Tuấn" />
+            <input type="text" id="taskAssignee" class="input-control" list="marketingStaffList" required placeholder="Chọn hoặc nhập tên nhân sự..." />
           </div>
 
           <div class="form-group">
@@ -387,19 +390,18 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="okrDept">Phòng ban</label>
+            <label for="okrDept">Bộ phận</label>
             <select id="okrDept" class="select-control">
-              <option value="Ban điều hành">Ban điều hành</option>
-              <option value="Kinh doanh">Kinh doanh</option>
-              <option value="Công nghệ">Công nghệ</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Nhân sự">Nhân sự</option>
-              <option value="Tài chính">Tài chính</option>
+              <option value="Phòng Marketing">Phòng Marketing (Chung)</option>
+              <option value="Thiết kế & Hình ảnh">Thiết kế &amp; Hình ảnh</option>
+              <option value="Sản xuất Video">Sản xuất Video</option>
+              <option value="Content & Kịch bản">Content &amp; Kịch bản</option>
+              <option value="Kênh TMĐT & Website">Kênh TMĐT &amp; Website</option>
             </select>
           </div>
           <div class="form-group">
             <label for="okrOwner">Người chịu trách nhiệm *</label>
-            <input type="text" id="okrOwner" class="input-control" required placeholder="VD: Trần Thị Lan Anh" />
+            <input type="text" id="okrOwner" class="input-control" list="marketingStaffList" required placeholder="Chọn nhân sự phụ trách..." />
           </div>
           <div class="form-group">
             <label for="okrQuarter">Kỳ OKR</label>
@@ -497,22 +499,22 @@
             <input type="text" id="kpiCode" class="input-control" required placeholder="VD: KPI-KD-05" />
           </div>
           <div class="form-group">
-            <label for="kpiDept">Phòng ban *</label>
+            <label for="kpiDept">Bộ phận *</label>
             <select id="kpiDept" class="select-control">
-              <option value="Kinh doanh">Kinh doanh</option>
-              <option value="Công nghệ">Công nghệ</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Nhân sự">Nhân sự</option>
-              <option value="Tài chính">Tài chính</option>
+              <option value="Thiết kế & Hình ảnh">Thiết kế &amp; Hình ảnh</option>
+              <option value="Sản xuất Video">Sản xuất Video</option>
+              <option value="Content & Kịch bản">Content &amp; Kịch bản</option>
+              <option value="Kênh TMĐT & Website">Kênh TMĐT &amp; Website</option>
+              <option value="Phòng Marketing">Phòng Marketing (Chung)</option>
             </select>
           </div>
           <div class="form-group span-2">
             <label for="kpiName">Tên chỉ số KPI *</label>
-            <input type="text" id="kpiName" class="input-control" required placeholder="VD: Tỷ lệ giữ chân khách hàng doanh nghiệp (NRR)" />
+            <input type="text" id="kpiName" class="input-control" required placeholder="VD: Số lượng bộ ảnh sản phẩm & bao bì hoàn thiện" />
           </div>
           <div class="form-group">
             <label for="kpiOwner">Người phụ trách *</label>
-            <input type="text" id="kpiOwner" class="input-control" required />
+            <input type="text" id="kpiOwner" class="input-control" list="marketingStaffList" required placeholder="Chọn nhân sự..." />
           </div>
           <div class="form-group">
             <label for="kpiWeight">Trọng số (%) *</label>
@@ -562,16 +564,16 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="repAuthor">Người báo cáo *</label>
-            <input type="text" id="repAuthor" class="input-control" required placeholder="VD: Lê Hoàng Nam" />
+            <input type="text" id="repAuthor" class="input-control" list="marketingStaffList" required placeholder="Chọn hoặc nhập tên..." />
           </div>
           <div class="form-group">
-            <label for="repDept">Phòng ban</label>
+            <label for="repDept">Bộ phận</label>
             <select id="repDept" class="select-control">
-              <option value="Kinh doanh">Kinh doanh</option>
-              <option value="Công nghệ">Công nghệ</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Nhân sự">Nhân sự</option>
-              <option value="Tài chính">Tài chính</option>
+              <option value="Thiết kế & Hình ảnh">Thiết kế &amp; Hình ảnh</option>
+              <option value="Sản xuất Video">Sản xuất Video</option>
+              <option value="Content & Kịch bản">Content &amp; Kịch bản</option>
+              <option value="Kênh TMĐT & Website">Kênh TMĐT &amp; Website</option>
+              <option value="Phòng Marketing">Phòng Marketing (Chung)</option>
             </select>
           </div>
           <div class="form-group">
@@ -610,6 +612,15 @@
       </form>
     </div>
   </div>
+
+  <!-- Danh sách nhân sự Phòng Marketing Vũ Gia - Lock&king -->
+  <datalist id="marketingStaffList">
+    <option value="Nguyễn Huy Hoàng">Phụ trách làm ảnh sản phẩm và bao bì</option>
+    <option value="Nguyễn Hoàng Dưỡng">Phụ trách quay, sản xuất video, edit</option>
+    <option value="An Phương Anh">Content - mẫu quay - kịch bản - quản trị giá nhà bán hàng online</option>
+    <option value="Nguyễn Hà Annh">Content - mẫu quay takin - kịch bản - page - youtube</option>
+    <option value="Nguyễn Huy">Các shop online - website</option>
+  </datalist>
 
   <!-- Toast Notification -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>

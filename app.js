@@ -1,7 +1,15 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "corppulse_enterprise_v1";
+  const STORAGE_KEY = "vugia_lockking_mkt_v1";
+
+  const MARKETING_STAFF = [
+    { name: "Nguyễn Huy Hoàng", dept: "Thiết kế & Hình ảnh", role: "Phụ trách làm ảnh sản phẩm và bao bì" },
+    { name: "Nguyễn Hoàng Dưỡng", dept: "Sản xuất Video", role: "Phụ trách quay, sản xuất video, edit" },
+    { name: "An Phương Anh", dept: "Content & Kịch bản", role: "Phụ trách content - mẫu quay - kịch bản - quản trị giá của các nhà bán hàng trên online" },
+    { name: "Nguyễn Hà Annh", dept: "Content & Kịch bản", role: "Phụ trách content - mẫu quay takin - kịch bản - page - youtube" },
+    { name: "Nguyễn Huy", dept: "Kênh TMĐT & Website", role: "Phụ trách các shop online - website" }
+  ];
 
   const VIEW_META = {
     dashboard: {
@@ -30,320 +38,207 @@
     return {
       okrs: [
         {
-          id: "okr-1",
-          title: "Mở rộng thị phần B2B Enterprise và tối ưu doanh thu định kỳ",
-          level: "Tập đoàn",
-          dept: "Kinh doanh",
-          owner: "Trần Thị Lan Anh",
+          id: "okr-vg-1",
+          title: "Chuẩn hóa hình ảnh, video & nội dung đa kênh cho thương hiệu Lock&king",
+          level: "Phòng ban",
+          dept: "Phòng Marketing",
+          owner: "Phòng Marketing",
           quarter: "Q4 2026",
           krs: [
             {
-              id: "kr-101",
-              title: "Đạt doanh thu hợp đồng mới B2B 45 tỷ VNĐ",
-              target: 45,
-              current: 36.5,
-              unit: "tỷ VNĐ",
+              id: "kr-vg-101",
+              title: "Hoàn thiện bộ ảnh sản phẩm & bao bì chuẩn thương hiệu Lock&king",
+              target: 100,
+              current: 0,
+              unit: "% bộ sản phẩm",
               confidence: "Đúng tiến độ",
-              note: "Đã ký 3 hợp đồng khối ngân hàng trong tháng 11."
+              note: "Nguyễn Huy Hoàng phụ trách chính"
             },
             {
-              id: "kr-102",
-              title: "Nâng tỷ lệ gia hạn hợp đồng (NRR) lên 115%",
-              target: 115,
-              current: 108,
-              unit: "%",
-              confidence: "Đúng tiến độ",
-              note: "Triển khai gói chăm sóc khách hàng chiến lược."
-            },
-            {
-              id: "kr-103",
-              title: "Rút ngắn chu kỳ chốt hợp đồng trung bình xuống 30 ngày",
+              id: "kr-vg-102",
+              title: "Sản xuất & edit video sản phẩm, video review, video takin đăng đa kênh",
               target: 30,
-              current: 24,
-              unit: "điểm tốc độ",
-              confidence: "Có rủi ro",
-              note: "Khâu thẩm định pháp lý còn chậm 4 ngày so với SLA."
-            }
-          ]
-        },
-        {
-          id: "okr-2",
-          title: "Hiện đại hóa nền tảng số & đảm bảo độ ổn định hệ thống chuẩn 99.95%",
-          level: "Tập đoàn",
-          dept: "Công nghệ",
-          owner: "Nguyễn Minh Tuấn",
-          quarter: "Q4 2026",
-          krs: [
-            {
-              id: "kr-201",
-              title: "Đạt Uptime hệ thống lõi 99.95% không gián đoạn",
-              target: 99.95,
-              current: 99.92,
-              unit: "%",
+              current: 0,
+              unit: "video",
               confidence: "Đúng tiến độ",
-              note: "Đã hoàn tất chuyển đổi cụm dự phòng đa vùng."
+              note: "Nguyễn Hoàng Dưỡng phụ trách quay & edit"
             },
             {
-              id: "kr-202",
-              title: "Tự động hóa 85% quy trình kiểm thử & phát hành CI/CD",
-              target: 85,
-              current: 72,
-              unit: "%",
+              id: "kr-vg-103",
+              title: "Xuất bản kịch bản, bài viết Page, YouTube & kiểm soát giá nhà bán hàng online",
+              target: 100,
+              current: 0,
+              unit: "% kế hoạch",
               confidence: "Đúng tiến độ",
-              note: "Còn 2 service kế toán đang viết test tích hợp."
-            }
-          ]
-        },
-        {
-          id: "okr-3",
-          title: "Tăng cường hiệu quả chuyển đổi Marketing Inbound & thương hiệu tuyển dụng",
-          level: "Phòng ban",
-          dept: "Marketing",
-          owner: "Phạm Thu Hà",
-          quarter: "Q4 2026",
-          krs: [
-            {
-              id: "kr-301",
-              title: "Tạo 600 khách hàng tiềm năng đạt chuẩn MQL",
-              target: 600,
-              current: 430,
-              unit: "MQL",
-              confidence: "Có rủi ro",
-              note: "Kênh hội thảo trực tuyến đạt tỷ lệ chuyển đổi cao hơn quảng cáo."
+              note: "An Phương Anh & Nguyễn Hà Annh phụ trách"
             },
             {
-              id: "kr-302",
-              title: "Giảm chi phí thu hút khách hàng (CAC) xuống 12 triệu/khách",
+              id: "kr-vg-104",
+              title: "Tối ưu vận hành gian hàng các shop online & website chính thức",
               target: 100,
-              current: 68,
-              unit: "% tối ưu",
-              confidence: "Chậm tiến độ",
-              note: "Giá thầu từ khóa ngành tài chính tăng 18% trong Q4."
-            }
-          ]
-        },
-        {
-          id: "okr-4",
-          title: "Nâng cao năng lực đội ngũ & tỷ lệ giữ chân nhân sự chủ chốt",
-          level: "Phòng ban",
-          dept: "Nhân sự",
-          owner: "Lê Quốc Bảo",
-          quarter: "Q4 2026",
-          krs: [
-            {
-              id: "kr-401",
-              title: "100% quản lý cấp trung hoàn thành chứng chỉ quản trị OKR/SMART",
-              target: 100,
-              current: 92,
-              unit: "%",
+              current: 0,
+              unit: "% chỉ tiêu kênh",
               confidence: "Đúng tiến độ",
-              note: "Còn 2 trưởng nhóm khối vận hành thi đợt cuối."
+              note: "Nguyễn Huy phụ trách"
             }
           ]
         }
       ],
       kpis: [
         {
-          id: "kpi-1",
-          code: "KPI-KD-01",
-          name: "Doanh thu thuần khối Doanh nghiệp (B2B)",
-          dept: "Kinh doanh",
-          owner: "Trần Thị Lan Anh",
-          weight: 30,
-          target: 45,
-          actual: 36.5,
-          unit: "tỷ VNĐ",
-          quarter: "Q4 2026"
-        },
-        {
-          id: "kpi-2",
-          code: "KPI-KD-02",
-          name: "Tỷ lệ giữ chân doanh thu ròng (NRR)",
-          dept: "Kinh doanh",
-          owner: "Vũ Đức Long",
-          weight: 20,
-          target: 115,
-          actual: 108,
-          unit: "%",
-          quarter: "Q4 2026"
-        },
-        {
-          id: "kpi-3",
-          code: "KPI-CN-01",
-          name: "Độ sẵn sàng hệ thống (System Uptime)",
-          dept: "Công nghệ",
-          owner: "Nguyễn Minh Tuấn",
-          weight: 25,
-          target: 99.95,
-          actual: 99.92,
-          unit: "%",
-          quarter: "Q4 2026"
-        },
-        {
-          id: "kpi-4",
-          code: "KPI-CN-02",
-          name: "Tỷ lệ xử lý sự cố mức P1 đúng SLA (< 2 giờ)",
-          dept: "Công nghệ",
-          owner: "Đỗ Hoàng Hải",
-          weight: 15,
-          target: 95,
-          actual: 97,
-          unit: "%",
-          quarter: "Q4 2026"
-        },
-        {
-          id: "kpi-5",
+          id: "kpi-vg-1",
           code: "KPI-MKT-01",
-          name: "Số lượng Lead chất lượng (MQL)",
-          dept: "Marketing",
-          owner: "Phạm Thu Hà",
+          name: "Số lượng bộ ảnh sản phẩm & bao bì hoàn thiện",
+          dept: "Thiết kế & Hình ảnh",
+          owner: "Nguyễn Huy Hoàng",
           weight: 20,
-          target: 600,
-          actual: 430,
-          unit: "MQL",
+          target: 50,
+          actual: 0,
+          unit: "bộ ảnh",
           quarter: "Q4 2026"
         },
         {
-          id: "kpi-6",
-          code: "KPI-NS-01",
-          name: "Tỷ lệ giữ chân nhân sự nòng cốt",
-          dept: "Nhân sự",
-          owner: "Lê Quốc Bảo",
-          weight: 15,
-          target: 94,
-          actual: 95.5,
+          id: "kpi-vg-2",
+          code: "KPI-MKT-02",
+          name: "Số lượng video quay, sản xuất & edit hoàn chỉnh",
+          dept: "Sản xuất Video",
+          owner: "Nguyễn Hoàng Dưỡng",
+          weight: 20,
+          target: 30,
+          actual: 0,
+          unit: "video",
+          quarter: "Q4 2026"
+        },
+        {
+          id: "kpi-vg-3",
+          code: "KPI-MKT-03",
+          name: "Tỷ lệ hoàn thành content, kịch bản & kiểm soát giá nhà bán hàng online",
+          dept: "Content & Kịch bản",
+          owner: "An Phương Anh",
+          weight: 20,
+          target: 100,
+          actual: 0,
           unit: "%",
           quarter: "Q4 2026"
         },
         {
-          id: "kpi-7",
-          code: "KPI-TC-01",
-          name: "Độ chính xác dự báo dòng tiền theo tháng",
-          dept: "Tài chính",
-          owner: "Ngô Bích Ngọc",
+          id: "kpi-vg-4",
+          code: "KPI-MKT-04",
+          name: "Số lượng content, mẫu quay takin, kịch bản đăng Page & YouTube",
+          dept: "Content & Kịch bản",
+          owner: "Nguyễn Hà Annh",
           weight: 20,
-          target: 95,
-          actual: 86,
+          target: 40,
+          actual: 0,
+          unit: "bài/video",
+          quarter: "Q4 2026"
+        },
+        {
+          id: "kpi-vg-5",
+          code: "KPI-MKT-05",
+          name: "Tỷ lệ chuẩn hóa & tăng trưởng các shop online và website",
+          dept: "Kênh TMĐT & Website",
+          owner: "Nguyễn Huy",
+          weight: 20,
+          target: 100,
+          actual: 0,
           unit: "%",
           quarter: "Q4 2026"
         }
       ],
       tasks: [
         {
-          id: "TSK-101",
-          title: "Hoàn thiện gói giải pháp & báo giá chuẩn cho khối Ngân hàng",
-          dept: "Kinh doanh",
-          assignee: "Vũ Đức Long",
-          priority: "Khẩn cấp",
-          status: "Đang thực hiện",
-          progress: 80,
-          quarter: "Q4 2026",
-          startDate: "2026-11-01",
-          deadline: "2026-12-18",
-          smart: {
-            s: "Xây dựng bộ tài liệu chào thầu, ma trận tính năng và bảng giá 3 cấp độ cho 5 ngân hàng mục tiêu.",
-            m: "100% bộ hồ sơ được Ban giám đốc duyệt và gửi tới 5/5 khách hàng.",
-            a: "Có sẵn template từ đội giải pháp và 1 chuyên viên tài chính hỗ trợ.",
-            r: "KR: Đạt doanh thu hợp đồng mới B2B 45 tỷ VNĐ"
-          }
-        },
-        {
-          id: "TSK-102",
-          title: "Triển khai cụm Auto-Scaling & diễn tập chuyển đổi dự phòng (DR)",
-          dept: "Công nghệ",
-          assignee: "Đỗ Hoàng Hải",
+          id: "MKT-001",
+          title: "Thiết kế & hoàn thiện bộ ảnh sản phẩm và bao bì Lock&king",
+          dept: "Thiết kế & Hình ảnh",
+          assignee: "Nguyễn Huy Hoàng",
           priority: "Cao",
-          status: "Hoàn thành",
-          progress: 100,
-          quarter: "Q4 2026",
-          startDate: "2026-10-15",
-          deadline: "2026-11-30",
-          smart: {
-            s: "Cấu hình tự động mở rộng tải trên Kubernetes và chạy diễn tập failover sang vùng dự phòng.",
-            m: "Thời gian khôi phục (RTO) < 5 phút, không mất dữ liệu (RPO = 0).",
-            a: "Hạ tầng cloud đã cấp hạn mức và có khung bảo trì cuối tuần.",
-            r: "KR: Đạt Uptime hệ thống lõi 99.95% không gián đoạn"
-          }
-        },
-        {
-          id: "TSK-103",
-          title: "Tổ chức chuỗi Webinar chuyển đổi số cho Giám đốc điều hành",
-          dept: "Marketing",
-          assignee: "Phạm Thu Hà",
-          priority: "Cao",
-          status: "Chờ duyệt",
-          progress: 90,
-          quarter: "Q4 2026",
-          startDate: "2026-11-10",
-          deadline: "2026-12-15",
-          smart: {
-            s: "Tổ chức 2 buổi hội thảo trực tuyến với 2 diễn giả khách mời ngành sản xuất & bán lẻ.",
-            m: "Thu hút tối thiểu 250 người tham dự thực tế và tạo ra 90 MQL.",
-            a: "Ngân sách 60 triệu VNĐ đã phê duyệt, nền tảng Zoom Webinar sẵn sàng.",
-            r: "KR: Tạo 600 khách hàng tiềm năng đạt chuẩn MQL"
-          }
-        },
-        {
-          id: "TSK-104",
-          title: "Rà soát và chuẩn hóa quy trình phê duyệt hợp đồng liên phòng ban",
-          dept: "Tài chính",
-          assignee: "Ngô Bích Ngọc",
-          priority: "Trung bình",
-          status: "Quá hạn",
-          progress: 55,
-          quarter: "Q4 2026",
-          startDate: "2026-10-20",
-          deadline: "2026-12-05",
-          smart: {
-            s: "Thiết lập SLA phê duyệt tối đa 48 giờ giữa Pháp chế - Tài chính - Kinh doanh trên hệ thống ký số.",
-            m: "Giảm thời gian duyệt hợp đồng trung bình từ 6 ngày xuống <= 2 ngày.",
-            a: "Đã thống nhất đầu mối với trưởng bộ phận Pháp chế.",
-            r: "KR: Rút ngắn chu kỳ chốt hợp đồng trung bình xuống 30 ngày"
-          }
-        },
-        {
-          id: "TSK-105",
-          title: "Đào tạo & đánh giá năng lực quản trị OKR/SMART đợt 2",
-          dept: "Nhân sự",
-          assignee: "Lê Quốc Bảo",
-          priority: "Trung bình",
           status: "Chờ xử lý",
-          progress: 25,
+          progress: 0,
           quarter: "Q4 2026",
-          startDate: "2026-12-01",
-          deadline: "2026-12-26",
+          startDate: "2026-12-11",
+          deadline: "2026-12-25",
           smart: {
-            s: "Tổ chức lớp ôn tập và bài kiểm tra thực hành viết OKR/SMART cho 12 trưởng nhóm mới.",
-            m: "100% học viên đạt điểm thực hành >= 80/100.",
-            a: "Tài liệu nội bộ và phòng đào tạo đã đặt lịch.",
-            r: "KR: 100% quản lý cấp trung hoàn thành chứng chỉ quản trị OKR/SMART"
+            s: "Chụp, chỉnh sửa ảnh sản phẩm nền trắng/lifestyle và thiết kế file in ấn bao bì chuẩn nhận diện Lock&king.",
+            m: "Hoàn thành 100% danh mục sản phẩm được giao, đúng kích thước sàn TMĐT & in ấn.",
+            a: "Đã có sản phẩm mẫu và bộ nhận diện thương hiệu Công ty Vũ Gia - Lock&king.",
+            r: "KR: Hoàn thiện bộ ảnh sản phẩm & bao bì chuẩn thương hiệu Lock&king"
+          }
+        },
+        {
+          id: "MKT-002",
+          title: "Quay, sản xuất và edit video sản phẩm theo mẫu quay được duyệt",
+          dept: "Sản xuất Video",
+          assignee: "Nguyễn Hoàng Dưỡng",
+          priority: "Cao",
+          status: "Chờ xử lý",
+          progress: 0,
+          quarter: "Q4 2026",
+          startDate: "2026-12-11",
+          deadline: "2026-12-25",
+          smart: {
+            s: "Thực hiện quay dựng video giới thiệu tính năng, hướng dẫn sử dụng và video ngắn đăng đa nền tảng.",
+            m: "Bàn giao đủ số lượng video hoàn chỉnh (âm thanh, phụ đề, màu sắc đạt chuẩn).",
+            a: "Phối hợp trực tiếp mẫu quay & kịch bản từ bộ phận Content.",
+            r: "KR: Sản xuất & edit video sản phẩm, video review, video takin đăng đa kênh"
+          }
+        },
+        {
+          id: "MKT-003",
+          title: "Viết content, mẫu quay, kịch bản & quản trị giá các nhà bán hàng online",
+          dept: "Content & Kịch bản",
+          assignee: "An Phương Anh",
+          priority: "Cao",
+          status: "Chờ xử lý",
+          progress: 0,
+          quarter: "Q4 2026",
+          startDate: "2026-12-11",
+          deadline: "2026-12-25",
+          smart: {
+            s: "Lên kế hoạch content, mẫu quay, kịch bản chi tiết và rà soát giá bán niêm yết của các nhà bán hàng online.",
+            m: "100% kịch bản giao đúng hạn; phát hiện và báo cáo 100% trường hợp bán phá giá.",
+            a: "Có bảng giá quy định từ Công ty Vũ Gia - Lock&king.",
+            r: "KR: Xuất bản kịch bản, bài viết Page, YouTube & kiểm soát giá nhà bán hàng online"
+          }
+        },
+        {
+          id: "MKT-004",
+          title: "Triển khai content, mẫu quay takin, kịch bản & quản trị Page, YouTube",
+          dept: "Content & Kịch bản",
+          assignee: "Nguyễn Hà Annh",
+          priority: "Cao",
+          status: "Chờ xử lý",
+          progress: 0,
+          quarter: "Q4 2026",
+          startDate: "2026-12-11",
+          deadline: "2026-12-25",
+          smart: {
+            s: "Xây dựng content, mẫu quay takin, kịch bản và lên lịch đăng tải đồng bộ trên Fanpage & kênh YouTube.",
+            m: "Duy trì lịch đăng đều đặn hàng tuần trên Page và YouTube, tối ưu tiêu đề & mô tả SEO.",
+            a: "Nhận nguồn ảnh từ Nguyễn Huy Hoàng và video từ Nguyễn Hoàng Dưỡng.",
+            r: "KR: Xuất bản kịch bản, bài viết Page, YouTube & kiểm soát giá nhà bán hàng online"
+          }
+        },
+        {
+          id: "MKT-005",
+          title: "Quản trị, cập nhật sản phẩm và tối ưu các shop online & website",
+          dept: "Kênh TMĐT & Website",
+          assignee: "Nguyễn Huy",
+          priority: "Cao",
+          status: "Chờ xử lý",
+            progress: 0,
+          quarter: "Q4 2026",
+          startDate: "2026-12-11",
+          deadline: "2026-12-25",
+          smart: {
+            s: "Cập nhật hình ảnh, video, mô tả chuẩn SEO và giá bán lên toàn bộ các shop online và website công ty.",
+            m: "100% sản phẩm trên shop online & website đồng bộ thông tin, không lỗi hiển thị.",
+            a: "Có quyền quản trị các shop online và website Vũ Gia - Lock&king.",
+            r: "KR: Tối ưu vận hành gian hàng các shop online & website chính thức"
           }
         }
       ],
-      reports: [
-        {
-          id: "rep-1",
-          author: "Trần Thị Lan Anh",
-          dept: "Kinh doanh",
-          periodType: "Báo cáo Tuần",
-          health: "Xanh - Đúng tiến độ",
-          date: "2026-12-10",
-          highlights: "Hoàn tất ký kết hợp đồng với 2 khách hàng doanh nghiệp trị giá 11.5 tỷ VNĐ; tỷ lệ NRR đạt 108%.",
-          blockers: "Quy trình thẩm định điều khoản thanh toán tại phòng Tài chính còn chậm 2-3 ngày.",
-          nextPlan: "Đẩy nhanh chốt 2 deal khối ngân hàng trước 20/12 để đạt mốc 42 tỷ VNĐ."
-        },
-        {
-          id: "rep-2",
-          author: "Phạm Thu Hà",
-          dept: "Marketing",
-          periodType: "Báo cáo Tuần",
-          health: "Vàng - Cần lưu ý",
-          date: "2026-12-09",
-          highlights: "Đạt 430/600 MQL; hoàn thành kịch bản và danh sách khách mời cho Webinar Q4.",
-          blockers: "Chi phí quảng cáo tìm kiếm cuối năm tăng 18% làm CAC vượt ngưỡng dự kiến.",
-          nextPlan: "Chuyển 30% ngân sách sang kênh Webinar và Email Automation cho tệp khách hàng cũ."
-        }
-      ]
+      reports: []
     };
   }
 
@@ -534,7 +429,7 @@
     `;
 
     // Dept OKR Chart
-    const depts = ["Kinh doanh", "Công nghệ", "Marketing", "Nhân sự", "Tài chính"];
+    const depts = ["Thiết kế & Hình ảnh", "Sản xuất Video", "Content & Kịch bản", "Kênh TMĐT & Website", "Phòng Marketing"];
     const deptHtml = depts
       .map((d) => {
         const dOkrs = okrs.filter((o) => o.dept === d);
@@ -637,46 +532,39 @@
           .join("")
       : `<p style="color:var(--text-muted)">Không có cảnh báo rủi ro nào trong bộ lọc hiện tại.</p>`;
 
-    // Top Performers
-    const peopleMap = {};
-    tasks.forEach((t) => {
-      if (!peopleMap[t.assignee]) {
-        peopleMap[t.assignee] = { name: t.assignee, dept: t.dept, total: 0, progressSum: 0, done: 0 };
-      }
-      peopleMap[t.assignee].total += 1;
-      peopleMap[t.assignee].progressSum += Number(t.progress || 0);
-      if (t.status === "Hoàn thành") peopleMap[t.assignee].done += 1;
+    // Đội ngũ Marketing Vũ Gia - Lock&king
+    const performers = MARKETING_STAFF.map((member) => {
+      const mTasks = tasks.filter((t) => t.assignee === member.name);
+      const total = mTasks.length;
+      const done = mTasks.filter((t) => t.status === "Hoàn thành").length;
+      const avg = total
+        ? Math.round(mTasks.reduce((acc, t) => acc + Number(t.progress || 0), 0) / total)
+        : 0;
+      return { ...member, total, done, avg };
     });
 
-    const performers = Object.values(peopleMap)
-      .map((p) => ({ ...p, avg: Math.round(p.progressSum / p.total) }))
-      .sort((a, b) => b.avg - a.avg)
-      .slice(0, 5);
-
-    document.getElementById("topPerformersList").innerHTML = performers.length
-      ? performers
-          .map((p) => {
-            const initials = p.name
-              .split(" ")
-              .slice(-2)
-              .map((w) => w[0])
-              .join("")
-              .toUpperCase();
-            return `
-            <div class="performer-row">
-              <div class="performer-info">
-                <div class="avatar">${escapeHtml(initials)}</div>
-                <div>
-                  <div style="font-weight:600;font-size:13.5px">${escapeHtml(p.name)}</div>
-                  <div style="font-size:12px;color:var(--text-muted)">${escapeHtml(p.dept)} · Hoàn thành ${p.done}/${p.total} việc</div>
-                </div>
-              </div>
-              <span class="badge ${p.avg >= 80 ? "badge-success" : "badge-info"}">${p.avg}% tiến độ</span>
-            </div>
-          `;
-          })
+    document.getElementById("topPerformersList").innerHTML = performers
+      .map((p) => {
+        const initials = p.name
+          .split(" ")
+          .slice(-2)
+          .map((w) => w[0])
           .join("")
-      : `<p style="color:var(--text-muted)">Chưa có dữ liệu nhân sự.</p>`;
+          .toUpperCase();
+        return `
+        <div class="performer-row">
+          <div class="performer-info">
+            <div class="avatar">${escapeHtml(initials)}</div>
+            <div>
+              <div style="font-weight:600;font-size:13.5px">${escapeHtml(p.name)}</div>
+              <div style="font-size:12px;color:var(--text-muted)">${escapeHtml(p.role)} · ${p.done}/${p.total} việc</div>
+            </div>
+          </div>
+          <span class="badge ${p.avg >= 80 ? "badge-success" : "badge-info"}">${p.avg}% tiến độ</span>
+        </div>
+      `;
+      })
+      .join("");
   }
 
   // 2. OKR VIEW
@@ -954,8 +842,8 @@
       <div class="exec-header">
         <div>
           <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase">Báo cáo Quản trị Điều hành (Executive Report)</div>
-          <h2 style="font-size:20px;margin-top:4px">Tập đoàn Công nghệ Việt — ${quarter === "ALL" ? "Toàn năm 2026" : quarter}</h2>
-          <div style="font-size:12.5px;color:var(--text-muted)">Phạm vi: ${dept === "ALL" ? "Toàn tập đoàn" : "Phòng " + dept} · Ngày xuất: ${new Date().toLocaleDateString("vi-VN")}</div>
+          <h2 style="font-size:20px;margin-top:4px">Công ty Vũ Gia - Lock&amp;king — Phòng Marketing (${quarter === "ALL" ? "Toàn năm 2026" : quarter})</h2>
+          <div style="font-size:12.5px;color:var(--text-muted)">Phạm vi: ${dept === "ALL" ? "Toàn phòng Marketing" : "Bộ phận " + dept} · Ngày xuất: ${new Date().toLocaleDateString("vi-VN")}</div>
         </div>
         <span class="badge badge-info">Chuẩn SMART · KPI · OKR</span>
       </div>
@@ -1414,11 +1302,19 @@
     });
 
     document.getElementById("resetDemoBtn").addEventListener("click", () => {
-      if (!confirm("Khôi phục toàn bộ dữ liệu về bộ dữ liệu mẫu tập đoàn?")) return;
+      if (!confirm("Khôi phục khung dữ liệu mẫu cho Phòng Marketing - Vũ Gia - Lock&king?")) return;
       state = getSeedData();
       saveState();
       renderCurrentView();
-      showToast("Đã khôi phục dữ liệu mẫu tập đoàn.", "success");
+      showToast("Đã khôi phục khung dữ liệu Phòng Marketing.", "success");
+    });
+
+    document.getElementById("clearAllDataBtn").addEventListener("click", () => {
+      if (!confirm("Xóa trắng toàn bộ OKR, KPI, Công việc và Báo cáo hiện tại?")) return;
+      state = { okrs: [], kpis: [], tasks: [], reports: [] };
+      saveState();
+      renderCurrentView();
+      showToast("Đã xóa trắng toàn bộ dữ liệu.", "warning");
     });
   }
 
